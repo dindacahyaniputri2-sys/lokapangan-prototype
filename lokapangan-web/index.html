@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototype LOKAPANGAN</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --ink: #132a22;
+      --muted: #52665f;
+      --green: #1b6b4d;
+      --green-soft: #e6f3ed;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --line: #dbe4e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--green);
+      color: #fff;
+      padding: 20px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+    header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+    header p { margin: 0; opacity: .9; font-size: .95rem; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin: 16px 0;
+    }
+    nav button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    nav button.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .b1 { background: var(--green-soft); color: var(--green); }
+    .b2 { background: var(--amber-soft); color: var(--amber); }
+    .b3 { background: var(--blue-soft); color: var(--blue); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    label { display: block; font-size: .88rem; font-weight: 600; margin-top: 10px; }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      margin-top: 4px;
+      font-size: .95rem;
+    }
+    .btn {
+      margin-top: 12px;
+      background: var(--green);
+      color: #fff;
+      border: 0;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.secondary { background: #334155; }
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .prod {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+    .prod h4 { margin: 0 0 4px; }
+    .meta { color: var(--muted); font-size: .85rem; }
+    .price { font-weight: 700; color: var(--green); margin: 6px 0; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .qris-box {
+      border: 2px dashed var(--blue);
+      background: #f8fbff;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Prototype LOKAPANGAN</h1>
+      <p>Digitalisasi Pendaftaran, Promosi, Pemesanan, QRIS, dan Distribusi Pangan Lokal UMKM</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav id="tabs">
+      <button class="active" data-tab="ringkasan">Alur 3 Tahap</button>
+      <button data-tab="daftar">a. Pendaftaran Produk</button>
+      <button data-tab="katalog">b. Promosi & Pemesanan</button>
+      <button data-tab="bayar">c. Pembayaran & Distribusi</button>
+    </nav>
+
+    <section id="ringkasan" class="panel active">
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge b1">TAHAP A</span>
+          <h3>Pendaftaran Produk</h3>
+          <p class="meta">UMKM mengisi nama produk, foto/deskripsi, harga, stok, dan asal daerah.</p>
+        </div>
+        <div class="card">
+          <span class="badge b2">TAHAP B</span>
+          <h3>Promosi & Pemesanan</h3>
+          <p class="meta">Produk tampil di katalog digital untuk dicari, dibandingkan, dan dipesan.</p>
+        </div>
+        <div class="card">
+          <span class="badge b3">TAHAP C</span>
+          <h3>Pembayaran & Distribusi</h3>
+          <p class="meta">Pembayaran (termasuk QRIS bila didukung), lalu dikirim kurir atau pick-up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="daftar" class="panel">
+      <div class="card">
+        <h3>Form Pendaftaran Produk UMKM</h3>
+        <form id="formProduk">
+          <label>Nama Produk</label>
+          <input id="nama" required placeholder="Contoh: Keripik Singkong Balado" />
+          <label>Asal Daerah</label>
+          <input id="daerah" required placeholder="Contoh: Buleleng, Bali" />
+          <label>Harga (Rp)</label>
+          <input id="harga" type="number" min="1000" required value="18000" />
+          <label>Stok Tersedia</label>
+          <input id="stok" type="number" min="1" required value="25" />
+          <button class="btn" type="submit">Simpan ke Katalog</button>
+        </form>
+        <div id="msgDaftar" class="status"></div>
+      </div>
+    </section>
+
+    <section id="katalog" class="panel">
+      <div class="card">
+        <div class="row">
+          <input id="cari" placeholder="Cari produk atau asal daerah..." style="flex:1; min-width:200px;" />
+          <select id="urut" style="width:auto;">
+            <option value="default">Urutkan</option>
+            <option value="murah">Harga Terendah</option>
+            <option value="mahal">Harga Tertinggi</option>
+          </select>
+        </div>
+        <div id="listProduk" class="catalog"></div>
+        <div style="margin-top:14px;" class="row">
+          <strong>Keranjang: <span id="jmlKeranjang">0</span> item (Rp <span id="totalKeranjang">0</span>)</strong>
+          <button class="btn" id="keBayar">Lanjut ke Pembayaran</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="bayar" class="panel">
+      <div class="card">
+        <h3>Pembayaran & Distribusi</h3>
+        <p class="meta">Total Tagihan: <strong>Rp <span id="tagihan">0</span></strong></p>
+        <label>Metode Pembayaran</label>
+        <select id="metode">
+          <option value="QRIS">QRIS (Simulasi)</option>
+          <option value="Transfer Bank">Transfer Bank</option>
+        </select>
+        <label>Opsi Distribusi</label>
+        <select id="distribusi">
+          <option value="Kurir Lokal">Kurir Lokal</option>
+          <option value="Ambil Sendiri (Pick-up)">Ambil Sendiri (Pick-up)</option>
+        </select>
+        <div class="qris-box">
+          <strong>QRIS LOKAPANGAN</strong><br />
+          <span class="meta">Scan pada aplikasi e-wallet/m-banking saat demo prototype</span>
+        </div>
+        <button class="btn" id="konfirmasiBayar">Konfirmasi Pembayaran & Proses Pesanan</button>
+        <div id="msgBayar" class="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const produk = [
+      { nama: "Keripik Singkong Pedas", daerah: "Sleman, DIY", harga: 15000, stok: 30 },
+      { nama: "Sambal Kecombrang", daerah: "Buleleng, Bali", harga: 22000, stok: 18 },
+      { nama: "Dodol Garut Tradisional", daerah: "Garut, Jawa Barat", harga: 18000, stok: 24 }
+    ];
+    let keranjang = [];
+
+    const tabs = document.querySelectorAll("#tabs button");
+    const panels = document.querySelectorAll(".panel");
+    function bukaTab(name) {
+      tabs.forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      panels.forEach(p => p.classList.toggle("active", p.id === name));
+      updateTotal();
+    }
+    tabs.forEach(b => b.addEventListener("click", () => bukaTab(b.dataset.tab)));
+
+    function renderKatalog() {
+      const q = document.getElementById("cari").value.toLowerCase();
+      const urut = document.getElementById("urut").value;
+      let items = produk.filter(p =>
+        p.nama.toLowerCase().includes(q) || p.daerah.toLowerCase().includes(q)
+      );
+      if (urut === "murah") items.sort((a, b) => a.harga - b.harga);
+      if (urut === "mahal") items.sort((a, b) => b.harga - a.harga);
+
+      const box = document.getElementById("listProduk");
+      box.innerHTML = items.map((p, i) => `
+        <div class="prod">
+          <h4>${p.nama}</h4>
+          <div class="meta">Asal: ${p.daerah} · Stok: ${p.stok}</div>
+          <div class="price">Rp ${p.harga.toLocaleString("id-ID")}</div>
+          <button class="btn secondary" onclick="tambah(${i})">+ Keranjang</button>
+        </div>
+      `).join("");
+    }
+
+    window.tambah = function(idx) {
+      keranjang.push(produk[idx]);
+      updateTotal();
+    };
+
+    function updateTotal() {
+      const total = keranjang.reduce((s, item) => s + item.harga, 0);
+      document.getElementById("jmlKeranjang").textContent = keranjang.length;
+      document.getElementById("totalKeranjang").textContent = total.toLocaleString("id-ID");
+      document.getElementById("tagihan").textContent = total.toLocaleString("id-ID");
+    }
+
+    document.getElementById("formProduk").addEventListener("submit", e => {
+      e.preventDefault();
+      produk.push({
+        nama: document.getElementById("nama").value.trim(),
+        daerah: document.getElementById("daerah").value.trim(),
+        harga: Number(document.getElementById("harga").value),
+        stok: Number(document.getElementById("stok").value)
+      });
+      e.target.reset();
+      const msg = document.getElementById("msgDaftar");
+      msg.textContent = "Produk tersimpan! Silakan cek di tab b. Promosi & Pemesanan.";
+      msg.style.display = "block";
+      renderKatalog();
+    });
+
+    document.getElementById("cari").addEventListener("input", renderKatalog);
+    document.getElementById("urut").addEventListener("change", renderKatalog);
+    document.getElementById("keBayar").addEventListener("click", () => bukaTab("bayar"));
+
+    document.getElementById("konfirmasiBayar").addEventListener("click", () => {
+      const metode = document.getElementById("metode").value;
+      const dist = document.getElementById("distribusi").value;
+      const msg = document.getElementById("msgBayar");
+      msg.textContent = `Pembayaran via ${metode} terverifikasi. Pesanan disiapkan UMKM untuk ${dist}.`;
+      msg.style.display = "block";
+      keranjang = [];
+      updateTotal();
+    });
+
+    renderKatalog();
+  </script>
+</body>
+</html>
